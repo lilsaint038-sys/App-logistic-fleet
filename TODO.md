@@ -1,17 +1,21 @@
-# Dispatch Existing Asset Fix Progress
+# DispatchDashboard Add Asset Button Fix - Progress Tracker
 
-## Plan Breakdown
+## Plan Breakdown (Approved)
 
-1. [x] Add `assetSummaryByType` computation in JSX for `workflowType === 'existing'`.
-2. [x] Update Supabase location query in `handleDispatchExisting` to use `select('*').eq()` instead of `maybeSingle()`.
-3. [x] Test filtering, summary display, and dispatch workflow.
-4. [x] attempt_completion once verified.
+- ✅ 1. Add comprehensive logging to handleAddAsset (button click, each validation, filteredChassis1 count, normalizedAsset, state update)
+- ✅ 2. Add chassis availability indicator ("Available chassis: X")
+- ✅ 3. Visual required field indicators
+- ✅ 4. Disable Add Asset button if no chassis1_id or no filtered chassis
+- [ ] 5. Normalize all string comparisons to UPPERCASE consistently
+- [ ] 6. Enhance empty filteredChassis1 warning message
+- [ ] 7. Test: User fills form → checks console → add succeeds → table shows asset
 
-**Completed:** All code changes applied successfully to `components/DispatchDashboard.jsx`.
+## Testing
 
-**Key improvements:**
+- [ ] After edits: Refresh app, open console, try Add Asset, report logs
+- [ ] Verify table populates, no validation errors
 
-- ✅ Added `assetSummaryByType` computation using IIFE in JSX (filters by location, shows only if assets exist).
-- ✅ Replaced `.maybeSingle()` with `select('*').eq('name', dest)` and `existingLoc?.[0]?.id` for robust Supabase handling.
-- JSX matches provided structure exactly.
-- No errors in diffs; logic preserved.
+## Completion
+
+- [ ] Remove debug logs if not needed
+- [ ] Update TODOs
