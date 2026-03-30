@@ -245,12 +245,36 @@ const InventoryManager = () => {
                 return;
             }
 
+            const yardNames = [...new Set(
+                inventoryList
+                    .map((item) => normalizeValue(item.inboundYard))
+                    .filter(Boolean)
+            )];
+
+            const { data: locationRows, error: locationsLookupError } = await supabase
+                .from('locations')
+                .select('id, name')
+                .in('name', yardNames);
+
+            if (locationsLookupError) throw locationsLookupError;
+
+            const locationMap = new Map(
+                (locationRows || []).map((location) => [normalizeValue(location.name), location.id])
+            );
+
+            const missingYards = yardNames.filter((yard) => !locationMap.has(yard));
+            if (missingYards.length > 0) {
+                toast.error(`Unknown inbound yard(s): ${missingYards.join(', ')}`);
+                return;
+            }
+
             const inserts = inventoryList.map((item) => ({
                 vessel_name: normalizeValue(item.vesselName),
                 brand: normalizeUpper(item.brand),
                 category: normalizeUpper(item.category),
+                type: normalizeUpper(item.category),
                 chassis_number: normalizeUpper(item.chassisNumber),
-                inbound_location: normalizeValue(item.inboundYard),
+                location_id: locationMap.get(normalizeValue(item.inboundYard)),
                 status: 'Available',
                 asset_id: null
             }));
